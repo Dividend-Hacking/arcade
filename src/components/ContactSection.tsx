@@ -6,6 +6,7 @@
 
 import { SectionTitle } from "./ui/SectionTitle";
 import { ArcadeButton } from "./ui/ArcadeButton";
+import { MapArt } from "./ui/PixelArt";
 
 export function ContactSection() {
   // Operating hours data
@@ -112,7 +113,7 @@ export function ContactSection() {
                 Fun City, FC 12345
               </p>
 
-              {/* Map placeholder */}
+              {/* Pixel art map showing location */}
               <div
                 className="
                   mt-4
@@ -120,17 +121,10 @@ export function ContactSection() {
                   bg-[var(--dark-blue)]
                   border-2 border-[var(--bright-orange)]
                   flex items-center justify-center
+                  overflow-hidden
                 "
               >
-                <span
-                  className="
-                    font-[family-name:var(--font-vt323)]
-                    text-lg
-                    text-[var(--steel-blue)]
-                  "
-                >
-                  [MAP PLACEHOLDER]
-                </span>
+                <MapArt />
               </div>
 
               <ArcadeButton variant="primary" size="sm" className="mt-4">

@@ -5,17 +5,25 @@
  */
 
 import { SectionTitle } from "./ui/SectionTitle";
+import {
+  ArcadeFloorArt,
+  LaserTagArt,
+  VRZoneArt,
+  MiniGolfArt,
+  PartyRoomArt,
+  SnackBarArt,
+} from "./ui/PixelArt";
 
 export function GallerySection() {
-  // Gallery items with placeholder descriptions
-  // These would be replaced with actual images in production
+  // Gallery items with pixel art components for each section
+  // Each item displays an 8-bit style SVG representing the activity
   const galleryItems = [
-    { id: 1, label: "ARCADE FLOOR", color: "var(--burnt-orange)" },
-    { id: 2, label: "LASER TAG ARENA", color: "var(--bright-orange)" },
-    { id: 3, label: "VR ZONE", color: "var(--steel-blue)" },
-    { id: 4, label: "MINI GOLF", color: "var(--dark-blue)" },
-    { id: 5, label: "PARTY ROOM", color: "var(--burnt-orange)" },
-    { id: 6, label: "SNACK BAR", color: "var(--bright-orange)" },
+    { id: 1, label: "ARCADE FLOOR", color: "var(--burnt-orange)", Art: ArcadeFloorArt },
+    { id: 2, label: "LASER TAG ARENA", color: "var(--bright-orange)", Art: LaserTagArt },
+    { id: 3, label: "VR ZONE", color: "var(--steel-blue)", Art: VRZoneArt },
+    { id: 4, label: "MINI GOLF", color: "var(--dark-blue)", Art: MiniGolfArt },
+    { id: 5, label: "PARTY ROOM", color: "var(--burnt-orange)", Art: PartyRoomArt },
+    { id: 6, label: "SNACK BAR", color: "var(--bright-orange)", Art: SnackBarArt },
   ];
 
   return (
@@ -51,29 +59,23 @@ export function GallerySection() {
               `}
               style={{ backgroundColor: item.color }}
             >
-              {/* Placeholder content - replace with actual images */}
-              <div className="relative z-20 text-center p-4">
+              {/* Pixel art content with label */}
+              <div className="relative z-20 text-center p-4 flex flex-col items-center justify-center h-full">
                 <span
                   className="
                     font-[family-name:var(--font-press-start)]
                     text-[10px] md:text-xs
                     text-[var(--arcade-white)]
-                    block
+                    block mb-2
+                    drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]
                   "
                 >
                   {item.label}
                 </span>
-                <span
-                  className="
-                    font-[family-name:var(--font-vt323)]
-                    text-lg
-                    text-[var(--arcade-white)]
-                    opacity-60
-                    block mt-2
-                  "
-                >
-                  [IMAGE PLACEHOLDER]
-                </span>
+                {/* Render the pixel art SVG component for this gallery item */}
+                <div className="flex-1 flex items-center justify-center w-full">
+                  <item.Art />
+                </div>
               </div>
 
               {/* Decorative corner brackets like arcade screens */}
