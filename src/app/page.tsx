@@ -12,6 +12,7 @@ import { GallerySection } from "@/components/GallerySection";
 import { AboutSection } from "@/components/AboutSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
+import { FloatingBookButton } from "@/components/FloatingBookButton";
 
 export default function Home() {
   return (
@@ -42,6 +43,9 @@ export default function Home() {
 
       {/* Footer with newsletter signup and credits */}
       <Footer />
+
+      {/* Floating book now button with booking modal */}
+      <FloatingBookButton />
     </>
   );
 }
