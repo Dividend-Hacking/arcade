@@ -1,26 +1,252 @@
 @import "tailwindcss";
 
+/* =============================================
+   RETRO ZONE - 90s Arcade Theme
+   Custom color palette, animations, and retro effects
+   ============================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary Colors - Blue Spectrum */
+  --dark-blue: #000080;
+  --steel-blue: #4682B4;
+
+  /* Accent Colors - Orange Spectrum */
+  --burnt-orange: #C83200;
+  --bright-orange: #FF8000;
+
+  /* Supporting Colors */
+  --arcade-black: #0a0a0a;
+  --arcade-white: #f0f0f0;
+  --arcade-yellow: #FFD700;
+
+  /* Background and foreground defaults */
+  --background: #000080;
+  --foreground: #f0f0f0;
 }
 
+/* Tailwind v4 theme registration */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-dark-blue: var(--dark-blue);
+  --color-steel-blue: var(--steel-blue);
+  --color-burnt-orange: var(--burnt-orange);
+  --color-bright-orange: var(--bright-orange);
+  --color-arcade-black: var(--arcade-black);
+  --color-arcade-white: var(--arcade-white);
+  --color-arcade-yellow: var(--arcade-yellow);
+
+  /* Font family variables for arcade fonts */
+  --font-arcade: var(--font-press-start);
+  --font-display: var(--font-bangers);
+  --font-body: var(--font-vt323);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* =============================================
+   Retro Animations
+   ============================================= */
+
+/* Flickering neon text effect - mimics old neon signs */
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow:
+      0 0 4px #fff,
+      0 0 11px #fff,
+      0 0 19px #fff,
+      0 0 40px var(--bright-orange),
+      0 0 80px var(--bright-orange);
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
   }
 }
+
+/* Glowing pulse effect for cards and interactive elements */
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--bright-orange);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--bright-orange), 0 0 30px var(--burnt-orange);
+  }
+}
+
+/* Pixel bounce for button hover interactions */
+@keyframes pixel-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Subtle float animation for decorative elements */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Scanline animation for CRT effect */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* =============================================
+   Utility Classes for Animations
+   ============================================= */
+
+.animate-flicker {
+  animation: flicker 3s infinite alternate;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.animate-pixel-bounce:hover {
+  animation: pixel-bounce 0.3s ease-in-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* =============================================
+   Arcade Button Styles
+   3D press effect with bold borders
+   ============================================= */
+
+.arcade-btn {
+  position: relative;
+  border: 4px solid var(--arcade-black);
+  box-shadow:
+    4px 4px 0 var(--arcade-black),
+    inset 2px 2px 0 rgba(255,255,255,0.3);
+  transition: all 0.1s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.arcade-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow:
+    2px 2px 0 var(--arcade-black),
+    inset 2px 2px 0 rgba(255,255,255,0.3);
+}
+
+.arcade-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow:
+    0 0 0 var(--arcade-black),
+    inset 2px 2px 0 rgba(0,0,0,0.2);
+}
+
+/* =============================================
+   Retro Card Styles
+   Arcade cabinet screen aesthetic
+   ============================================= */
+
+.retro-card {
+  background: linear-gradient(135deg, var(--steel-blue) 0%, var(--dark-blue) 100%);
+  border: 4px solid var(--bright-orange);
+  box-shadow: 8px 8px 0 var(--arcade-black);
+  transition: all 0.2s ease;
+}
+
+.retro-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 10px 10px 0 var(--arcade-black);
+}
+
+/* =============================================
+   CRT Screen Effect
+   Scanline overlay for authentic arcade feel
+   ============================================= */
+
+.crt-effect {
+  position: relative;
+}
+
+.crt-effect::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* =============================================
+   Neon Text Glow Effects
+   ============================================= */
+
+.neon-orange {
+  text-shadow:
+    0 0 5px var(--bright-orange),
+    0 0 10px var(--bright-orange),
+    0 0 20px var(--burnt-orange),
+    0 0 40px var(--burnt-orange);
+}
+
+.neon-blue {
+  text-shadow:
+    0 0 5px var(--steel-blue),
+    0 0 10px var(--steel-blue),
+    0 0 20px var(--dark-blue),
+    0 0 40px var(--dark-blue);
+}
+
+/* =============================================
+   Section Dividers
+   Pixel-art style borders
+   ============================================= */
+
+.pixel-border-top {
+  border-top: 4px solid var(--bright-orange);
+  box-shadow: 0 -4px 0 var(--burnt-orange);
+}
+
+.pixel-border-bottom {
+  border-bottom: 4px solid var(--bright-orange);
+  box-shadow: 0 4px 0 var(--burnt-orange);
+}
+
+/* =============================================
+   Global Body Styles
+   ============================================= */
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body, Arial, Helvetica, sans-serif);
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar styling for webkit browsers */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-blue);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bright-orange);
+  border: 2px solid var(--dark-blue);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--burnt-orange);
 }
