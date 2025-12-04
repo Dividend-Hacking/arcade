@@ -90,11 +90,11 @@ export function Footer() {
             <span
               className="
                 font-[family-name:var(--font-press-start)]
-                text-sm
+                text-[10px]
                 text-[var(--arcade-white)]
               "
             >
-              RETRO ZONE
+              CHILL OUT ARCADE
             </span>
 
             {/* Credits text */}
@@ -106,7 +106,7 @@ export function Footer() {
                 text-center
               "
             >
-              © 2024 RETRO ZONE. ALL RIGHTS RESERVED.
+              © 2024 CHILL OUT ARCADE. ALL RIGHTS RESERVED.
             </p>
 
             {/* Coin counter decoration */}

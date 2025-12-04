@@ -34,12 +34,12 @@ const vt323 = VT323({
 
 /**
  * Metadata for SEO and social sharing
- * Describes the RETRO ZONE entertainment center
+ * Describes the Chill Out Arcade entertainment center
  */
 export const metadata: Metadata = {
-  title: "RETRO ZONE | Arcade • Laser Tag • VR • Mini Golf",
+  title: "CHILL OUT ARCADE | Arcade • Laser Tag • VR • Mini Golf",
   description:
-    "Level up your fun at RETRO ZONE! Classic arcade games, laser tag battles, immersive VR experiences, and outdoor mini golf. The ultimate entertainment destination.",
+    "Level up your fun at CHILL OUT ARCADE! Classic arcade games, laser tag battles, immersive VR experiences, and outdoor mini golf. The ultimate entertainment destination.",
   keywords: [
     "arcade",
     "laser tag",

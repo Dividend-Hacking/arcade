@@ -1,5 +1,5 @@
 /**
- * RETRO ZONE Landing Page
+ * CHILL OUT ARCADE Landing Page
  * Main page component that assembles all sections into a cohesive landing page
  * Features 90s arcade aesthetic with smooth scroll navigation
  */

@@ -1,6 +1,6 @@
 /**
  * AboutSection Component
- * Tells the story of RETRO ZONE entertainment center
+ * Tells the story of Chill Out Arcade entertainment center
  * Features two-column layout with milestones styled as arcade achievements
  */
 
@@ -45,7 +45,7 @@ export function AboutSection() {
                 mb-6
               "
             >
-              Welcome to RETRO ZONE, where nostalgia meets next-gen entertainment!
+              Welcome to CHILL OUT ARCADE, where nostalgia meets next-gen entertainment!
               We started with a simple dream: to create a place where families and
               friends can unplug from screens and reconnect through play.
             </p>

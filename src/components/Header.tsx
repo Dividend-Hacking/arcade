@@ -7,6 +7,7 @@
  */
 
 import { useState } from "react";
+import { SnowflakeLogo } from "./ui/SnowflakeLogo";
 
 export function Header() {
   // State for mobile menu toggle
@@ -36,14 +37,16 @@ export function Header() {
           <a
             href="#"
             className="
+              flex items-center gap-2
               font-[family-name:var(--font-press-start)]
-              text-sm md:text-lg
+              text-[10px] md:text-sm
               text-[var(--arcade-white)]
               neon-orange
               hover:animate-flicker
             "
           >
-            RETRO ZONE
+            <SnowflakeLogo size="sm" />
+            <span>CHILL OUT ARCADE</span>
           </a>
 
           {/* Desktop Navigation */}

@@ -6,6 +6,7 @@
  */
 
 import { ArcadeButton } from "./ui/ArcadeButton";
+import { SnowflakeLogo } from "./ui/SnowflakeLogo";
 
 export function HeroSection() {
   return (
@@ -52,18 +53,23 @@ export function HeroSection() {
 
       {/* Main hero content */}
       <div className="relative z-20 text-center px-4 max-w-4xl mx-auto">
+        {/* Snowflake logo above headline */}
+        <div className="mb-6 flex justify-center">
+          <SnowflakeLogo size="xl" />
+        </div>
+
         {/* Main headline with flickering neon effect */}
         <h1
           className="
             font-[family-name:var(--font-press-start)]
-            text-3xl sm:text-4xl md:text-5xl lg:text-6xl
+            text-2xl sm:text-3xl md:text-4xl lg:text-5xl
             text-[var(--arcade-white)]
             animate-flicker
             mb-6
             leading-tight
           "
         >
-          RETRO ZONE
+          CHILL OUT ARCADE
         </h1>
 
         {/* Tagline with bold display font */}
